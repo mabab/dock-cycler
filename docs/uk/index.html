@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DockCycler: перемикання вікон із Dock у macOS</title>
+<meta name="description" content="Невелика програма з відкритим кодом для macOS: клік по іконці в Dock перебирає вікна активної програми.">
+<meta property="og:title" content="DockCycler: перемикання вікон із Dock у macOS">
+<meta property="og:description" content="Невелика програма з відкритим кодом для macOS: клік по іконці в Dock перебирає вікна активної програми.">
+<meta property="og:url" content="https://mabab.github.io/dock-cycler/uk/">
+<link rel="canonical" href="https://mabab.github.io/dock-cycler/uk/">
+<link rel="alternate" hreflang="en" href="https://mabab.github.io/dock-cycler/">
+<link rel="alternate" hreflang="uk" href="https://mabab.github.io/dock-cycler/uk/">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+<script type="module" src="../demo.js"></script>
+</head>
+<body>
+<div class="wrap">
+<header><span>DockCycler</span><a href="../" lang="en" hreflang="en">English</a></header>
+<main>
+<h1>Перемикайте вікна кліком по іконці в Dock</h1>
+<p>DockCycler — невелика програма для рядка меню macOS. Клікніть по іконці програми, в якій ви зараз працюєте, і наперед вийде її наступне вікно. Якщо вікно лише одне, клік його згорне.</p>
+<a class="main-link" href="https://github.com/mabab/dock-cycler">Відкрити на GitHub</a>
+
+<section aria-label="Демонстрація">
+<div class="desk">
+<div class="window w4" data-app="browser" style="z-index:1"><b>Розклад потягів</b><p>Київ – Львів
+07:12
+10:45
+16:30</p></div>
+<div class="window w1" data-app="editor" style="z-index:4"><b>Покупки</b><p>Хліб
+Помідори
+Кава</p></div>
+<div class="window w2" data-app="editor" style="z-index:3"><b>Лист Олені</b><p>Привіт! Фото з озера вже готові.</p></div>
+<div class="window w3 minimized" data-app="editor" style="z-index:2"><b>Ідеї</b><p>Пофарбувати двері на балкон
+Навчитися пекти житній хліб</p></div>
+<div class="dock">
+<button class="editor" data-app="editor" aria-label="Нотатки" title="Нотатки"><svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M16 19h24M16 28h24M16 37h14"/></svg></button>
+<button class="browser" data-app="browser" aria-label="Браузер" title="Браузер"><svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><circle cx="28" cy="28" r="13"/><path d="M15 28h26M28 15c8 8 8 18 0 26M28 15c-8 8-8 18 0 26"/></svg></button>
+</div>
+</div>
+<p class="said" aria-live="polite" data-focused="Наперед вийшло вікно «{}»." data-restored="Вікно «{}» було згорнуте, тож воно розгорнулося." data-minimized="Вікно «{}» було єдиним, тож воно згорнулося. Клікніть ще раз, щоб повернути його." data-activated="Ви перейшли в іншу програму. macOS, як завжди, вивела наперед вікно «{}».">Спробуйте: «Нотатки» активні й мають три вікна, одне з них згорнуте. Клікайте по жовтій іконці.</p>
+</section>
+
+<h2>Що робить клік</h2>
+<table>
+<tr><th scope="row">Не запущена або неактивна</th><td>Те, що й завжди в macOS</td></tr>
+<tr><th scope="row">Активна, кілька вікон</th><td>Виводить наперед наступне вікно</td></tr>
+<tr><th scope="row">Активна, частина вікон згорнута</th><td>Розгортає їх, коли доходить черга</td></tr>
+<tr><th scope="row">Активна, одне вікно</th><td>Згортає його. Наступний клік розгортає</td></tr>
+</table>
+
+<h2>Встановлення</h2>
+<p>Готового файлу для завантаження поки немає, тож програму треба зібрати самостійно. Потрібні macOS 13 або новіша та Xcode 15 або новіший.</p>
+<ol>
+<li>Зберіть програму та скопіюйте її в Applications:
+<pre><code>git clone https://github.com/mabab/dock-cycler.git
+cd dock-cycler
+./build.sh
+cp -R build/DockCycler.app /Applications/
+open /Applications/DockCycler.app</code></pre></li>
+<li>Увімкніть DockCycler у «Системних параметрах», розділ «Приватність і безпека», Accessibility.</li>
+<li>Щоб програма стартувала сама, оберіть у її меню «Запускати при вході».</li>
+</ol>
+
+<h2>Приватність</h2>
+<p>Дозвіл Accessibility потрібен, щоб бачити кліки по Dock і перемикати вікна інших програм: так вимагає macOS. DockCycler дивиться на координати лівих кліків і на список вікон активної програми. У ньому немає мережевого коду, журналів і сторонніх бібліотек.</p>
+
+<h2>Відомі обмеження</h2>
+<ul>
+<li>macOS зазвичай не повідомляє про вікна на інших робочих столах і в повноекранному режимі, тому вони пропускаються.</li>
+<li>Поки програма активна й має відкриті вікна, її іконку не можна перетягнути чи затиснути. Правий клік працює.</li>
+</ul>
+</main>
+<footer>Відкритий код за <a href="https://github.com/mabab/dock-cycler/blob/main/LICENSE">ліцензією MIT</a>.</footer>
+</div>
+</body>
+</html>

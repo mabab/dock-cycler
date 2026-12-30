@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DockCycler: switch windows from the macOS Dock</title>
+<meta name="description" content="A small open-source macOS app: click a Dock icon to cycle through the windows of the active app.">
+<meta property="og:title" content="DockCycler: switch windows from the macOS Dock">
+<meta property="og:description" content="A small open-source macOS app: click a Dock icon to cycle through the windows of the active app.">
+<meta property="og:url" content="https://mabab.github.io/dock-cycler/">
+<link rel="canonical" href="https://mabab.github.io/dock-cycler/">
+<link rel="alternate" hreflang="en" href="https://mabab.github.io/dock-cycler/">
+<link rel="alternate" hreflang="uk" href="https://mabab.github.io/dock-cycler/uk/">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="demo.js"></script>
+</head>
+<body>
+<div class="wrap">
+<header><span>DockCycler</span><a href="uk/" lang="uk" hreflang="uk">Українською</a></header>
+<main>
+<h1>Click a Dock icon to switch windows</h1>
+<p>DockCycler is a small macOS menu bar app. Click the icon of the app you are already in, and its next window comes forward. If the app has only one window, the click minimizes it.</p>
+<a class="main-link" href="https://github.com/mabab/dock-cycler">Get it on GitHub</a>
+
+<section aria-label="Demo">
+<div class="desk">
+<div class="window w4" data-app="browser" style="z-index:1"><b>Train times</b><p>Kyiv to Lviv
+07:12
+10:45
+16:30</p></div>
+<div class="window w1" data-app="editor" style="z-index:4"><b>Shopping</b><p>Bread
+Tomatoes
+Coffee</p></div>
+<div class="window w2" data-app="editor" style="z-index:3"><b>Letter to Olena</b><p>Hi! The photos from the lake are ready.</p></div>
+<div class="window w3 minimized" data-app="editor" style="z-index:2"><b>Ideas</b><p>Paint the balcony door
+Learn to bake rye bread</p></div>
+<div class="dock">
+<button class="editor" data-app="editor" aria-label="Notes" title="Notes"><svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M16 19h24M16 28h24M16 37h14"/></svg></button>
+<button class="browser" data-app="browser" aria-label="Browser" title="Browser"><svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><circle cx="28" cy="28" r="13"/><path d="M15 28h26M28 15c8 8 8 18 0 26M28 15c-8 8-8 18 0 26"/></svg></button>
+</div>
+</div>
+<p class="said" aria-live="polite" data-focused="“{}” came forward." data-restored="“{}” was minimized, so it was restored." data-minimized="“{}” was the only window, so it was minimized. Click again to bring it back." data-activated="You switched apps. macOS brought “{}” forward as usual.">Try it: Notes is active and has three windows, one of them minimized. Keep clicking its yellow icon.</p>
+</section>
+
+<h2>What a click does</h2>
+<table>
+<tr><th scope="row">Not running or inactive</th><td>What macOS always does</td></tr>
+<tr><th scope="row">Active, several windows</th><td>Brings the next window forward</td></tr>
+<tr><th scope="row">Active, some windows minimized</th><td>Restores them when their turn comes</td></tr>
+<tr><th scope="row">Active, one window</th><td>Minimizes it. The next click restores it</td></tr>
+</table>
+
+<h2>Install</h2>
+<p>There is no ready-made download yet, so you build it yourself. You need macOS 13 or later and Xcode 15 or later.</p>
+<ol>
+<li>Build the app and copy it to Applications:
+<pre><code>git clone https://github.com/mabab/dock-cycler.git
+cd dock-cycler
+./build.sh
+cp -R build/DockCycler.app /Applications/
+open /Applications/DockCycler.app</code></pre></li>
+<li>Turn on DockCycler in System Settings, under Privacy &amp; Security, Accessibility.</li>
+<li>To start it automatically, choose Open at Login in its menu.</li>
+</ol>
+
+<h2>Privacy</h2>
+<p>macOS requires the Accessibility permission to see clicks on the Dock and to switch windows of other apps. DockCycler looks at the position of left clicks and at the window list of the active app. It has no network code, writes no logs and uses no third-party libraries.</p>
+
+<h2>Known limits</h2>
+<ul>
+<li>macOS usually does not report windows on other Spaces or in full screen, so they are skipped.</li>
+<li>While an app is active and has open windows, its icon cannot be dragged or long-pressed. Right click works.</li>
+</ul>
+</main>
+<footer>Open source under the <a href="https://github.com/mabab/dock-cycler/blob/main/LICENSE">MIT license</a>.</footer>
+</div>
+</body>
+</html>
