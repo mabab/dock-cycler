@@ -5,7 +5,9 @@
 [English](README.md) | [Сайт із живою демонстрацією](https://mabab.github.io/dock-cycler/uk/)
 
 Невелика програма для рядка меню macOS, яка перемикає вікна кліком по іконці в Dock,
-як `cycle-windows` в Ubuntu, і згортає єдине вікно, як панель завдань Windows.
+як `cycle-windows` в Ubuntu, і згортає єдине вікно, як панель завдань Windows. Безкоштовна, з відкритим кодом, написана на Swift.
+
+🇺🇦 **Зроблено українцем.**
 
 <img src="docs/images/demo.svg" width="100%" alt="Клік по іконці в Dock виводить наперед наступне вікно">
 

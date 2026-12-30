@@ -53,6 +53,8 @@ ol, ul { margin: 0; padding-left: 24px; } li { margin-bottom: 16px; }
 pre { margin: 8px 0 0; padding: 16px; overflow-x: auto; border-radius: 10px; background: var(--code); scrollbar-width: thin; }
 code { font: 15px/1.6 ui-monospace, Menlo, monospace; }
 footer { margin-top: 64px; padding: 24px 0 48px; border-top: 1px solid var(--line); color: var(--quiet); }
+.made { display: flex; align-items: center; gap: 12px; color: var(--text); font-weight: 600; }
+.made img { border-radius: 2px; }
 @media (max-width: 640px) {
   .intro { grid-template-columns: 1fr; gap: 0; } .intro img { order: -1; width: 144px; height: 144px; margin-left: -14px; }
   .states { grid-template-columns: 1fr; }

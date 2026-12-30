@@ -5,7 +5,9 @@
 [Українською](README.uk.md) | [Website with a live demo](https://mabab.github.io/dock-cycler/)
 
 A small macOS menu bar app that lets you switch windows by clicking a Dock icon,
-like `cycle-windows` in Ubuntu's Dock, and minimize a single window like the Windows taskbar.
+like `cycle-windows` in Ubuntu's Dock, and minimize a single window like the Windows taskbar. Free, open source and written in Swift.
+
+🇺🇦 **Made by a Ukrainian.**
 
 <img src="docs/images/demo.svg" width="100%" alt="A click on the Dock icon brings the next window forward">
 
