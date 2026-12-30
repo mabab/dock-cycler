@@ -7,11 +7,13 @@
 <meta name="description" content="Невелика програма з відкритим кодом для macOS: клік по іконці в Dock перебирає вікна активної програми.">
 <meta property="og:title" content="DockCycler: перемикання вікон із Dock у macOS">
 <meta property="og:description" content="Невелика програма з відкритим кодом для macOS: клік по іконці в Dock перебирає вікна активної програми.">
+<meta property="og:image" content="https://mabab.github.io/dock-cycler/images/social.png">
+<meta name="twitter:card" content="summary_large_image">
 <meta property="og:url" content="https://mabab.github.io/dock-cycler/uk/">
 <link rel="canonical" href="https://mabab.github.io/dock-cycler/uk/">
 <link rel="alternate" hreflang="en" href="https://mabab.github.io/dock-cycler/">
 <link rel="alternate" hreflang="uk" href="https://mabab.github.io/dock-cycler/uk/">
-<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="icon" href="../images/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../style.css">
 <script type="module" src="../demo.js"></script>
 </head>
@@ -19,9 +21,14 @@
 <div class="wrap">
 <header><span>DockCycler</span><a href="../" lang="en" hreflang="en">English</a></header>
 <main>
+<div class="intro">
+<div>
 <h1>Перемикайте вікна кліком по іконці в Dock</h1>
 <p>DockCycler — невелика програма для рядка меню macOS. Клікніть по іконці програми, в якій ви зараз працюєте, і наперед вийде її наступне вікно. Якщо вікно лише одне, клік його згорне.</p>
 <a class="main-link" href="https://github.com/mabab/dock-cycler">Відкрити на GitHub</a>
+</div>
+<img src="../images/icon.svg" width="220" height="220" alt="">
+</div>
 
 <section aria-label="Демонстрація">
 <div class="desk">
@@ -44,12 +51,12 @@
 </section>
 
 <h2>Що робить клік</h2>
-<table>
-<tr><th scope="row">Не запущена або неактивна</th><td>Те, що й завжди в macOS</td></tr>
-<tr><th scope="row">Активна, кілька вікон</th><td>Виводить наперед наступне вікно</td></tr>
-<tr><th scope="row">Активна, частина вікон згорнута</th><td>Розгортає їх, коли доходить черга</td></tr>
-<tr><th scope="row">Активна, одне вікно</th><td>Згортає його. Наступний клік розгортає</td></tr>
-</table>
+<div class="states">
+<figure><img src="../images/inactive.svg" width="360" height="220" alt=""><figcaption><b>Не запущена або неактивна</b>Те, що й завжди в macOS</figcaption></figure>
+<figure><img src="../images/cycle.svg" width="360" height="220" alt=""><figcaption><b>Активна, кілька вікон</b>Виводить наперед наступне вікно</figcaption></figure>
+<figure><img src="../images/restore.svg" width="360" height="220" alt=""><figcaption><b>Активна, частина вікон згорнута</b>Розгортає їх, коли доходить черга</figcaption></figure>
+<figure><img src="../images/minimize.svg" width="360" height="220" alt=""><figcaption><b>Активна, одне вікно</b>Згортає його. Наступний клік розгортає</figcaption></figure>
+</div>
 
 <h2>Встановлення</h2>
 <p>Готового файлу для завантаження поки немає, тож програму треба зібрати самостійно. Потрібні macOS 13 або новіша та Xcode 15 або новіший.</p>

@@ -1,9 +1,13 @@
+<p align="center"><img src="docs/images/icon.svg" width="160" alt="Іконка DockCycler"></p>
+
 # DockCycler
 
 [English](README.md) | [Сайт із живою демонстрацією](https://mabab.github.io/dock-cycler/uk/)
 
 Невелика програма для рядка меню macOS, яка перемикає вікна кліком по іконці в Dock,
 як `cycle-windows` в Ubuntu, і згортає єдине вікно, як панель завдань Windows.
+
+<img src="docs/images/demo.svg" width="100%" alt="Клік по іконці в Dock виводить наперед наступне вікно">
 
 | Програма | Що робить клік по її іконці в Dock |
 |---|---|

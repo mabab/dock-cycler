@@ -7,11 +7,13 @@
 <meta name="description" content="A small open-source macOS app: click a Dock icon to cycle through the windows of the active app.">
 <meta property="og:title" content="DockCycler: switch windows from the macOS Dock">
 <meta property="og:description" content="A small open-source macOS app: click a Dock icon to cycle through the windows of the active app.">
+<meta property="og:image" content="https://mabab.github.io/dock-cycler/images/social.png">
+<meta name="twitter:card" content="summary_large_image">
 <meta property="og:url" content="https://mabab.github.io/dock-cycler/">
 <link rel="canonical" href="https://mabab.github.io/dock-cycler/">
 <link rel="alternate" hreflang="en" href="https://mabab.github.io/dock-cycler/">
 <link rel="alternate" hreflang="uk" href="https://mabab.github.io/dock-cycler/uk/">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="icon" href="images/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
 <script type="module" src="demo.js"></script>
 </head>
@@ -19,9 +21,14 @@
 <div class="wrap">
 <header><span>DockCycler</span><a href="uk/" lang="uk" hreflang="uk">Українською</a></header>
 <main>
+<div class="intro">
+<div>
 <h1>Click a Dock icon to switch windows</h1>
 <p>DockCycler is a small macOS menu bar app. Click the icon of the app you are already in, and its next window comes forward. If the app has only one window, the click minimizes it.</p>
 <a class="main-link" href="https://github.com/mabab/dock-cycler">Get it on GitHub</a>
+</div>
+<img src="images/icon.svg" width="220" height="220" alt="">
+</div>
 
 <section aria-label="Demo">
 <div class="desk">
@@ -44,12 +51,12 @@ Learn to bake rye bread</p></div>
 </section>
 
 <h2>What a click does</h2>
-<table>
-<tr><th scope="row">Not running or inactive</th><td>What macOS always does</td></tr>
-<tr><th scope="row">Active, several windows</th><td>Brings the next window forward</td></tr>
-<tr><th scope="row">Active, some windows minimized</th><td>Restores them when their turn comes</td></tr>
-<tr><th scope="row">Active, one window</th><td>Minimizes it. The next click restores it</td></tr>
-</table>
+<div class="states">
+<figure><img src="images/inactive.svg" width="360" height="220" alt=""><figcaption><b>Not running or inactive</b>What macOS always does</figcaption></figure>
+<figure><img src="images/cycle.svg" width="360" height="220" alt=""><figcaption><b>Active, several windows</b>Brings the next window forward</figcaption></figure>
+<figure><img src="images/restore.svg" width="360" height="220" alt=""><figcaption><b>Active, some windows minimized</b>Restores them when their turn comes</figcaption></figure>
+<figure><img src="images/minimize.svg" width="360" height="220" alt=""><figcaption><b>Active, one window</b>Minimizes it. The next click restores it</figcaption></figure>
+</div>
 
 <h2>Install</h2>
 <p>There is no ready-made download yet, so you build it yourself. You need macOS 13 or later and Xcode 15 or later.</p>
