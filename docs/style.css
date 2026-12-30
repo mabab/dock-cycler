@@ -14,6 +14,7 @@
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--page); color: var(--text); font: 17px/1.55 system-ui, sans-serif; }
 .wrap { max-width: 800px; margin: 0 auto; padding: 0 24px; }
+.origin { max-width: none; margin: 0; padding: 12px 24px; background: #2456ae; color: #fff; text-align: center; }
 header { display: flex; justify-content: space-between; padding: 24px 0; font-weight: 600; }
 a { color: var(--accent); text-underline-offset: 3px; }
 a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
@@ -53,8 +54,6 @@ ol, ul { margin: 0; padding-left: 24px; } li { margin-bottom: 16px; }
 pre { margin: 8px 0 0; padding: 16px; overflow-x: auto; border-radius: 10px; background: var(--code); scrollbar-width: thin; }
 code { font: 15px/1.6 ui-monospace, Menlo, monospace; }
 footer { margin-top: 64px; padding: 24px 0 48px; border-top: 1px solid var(--line); color: var(--quiet); }
-.made { display: flex; align-items: center; gap: 12px; color: var(--text); font-weight: 600; }
-.made img { border-radius: 2px; }
 @media (max-width: 640px) {
   .intro { grid-template-columns: 1fr; gap: 0; } .intro img { order: -1; width: 144px; height: 144px; margin-left: -14px; }
   .states { grid-template-columns: 1fr; }
